@@ -1,0 +1,58 @@
+# Папки сборки CMake и Visual Studio
+out/
+build/
+build-*/
+cmake-build-*/
+.vs/
+.vscode/
+.idea/
+
+# Временные файлы компилятора и кэш CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+_deps/
+*.ninja
+.ninja_deps
+.ninja_log
+
+# Артефакты компиляции (кроме third_party)
+*.obj
+*.o
+*.pdb
+*.ilk
+*.exp
+*.idb
+*.tlog
+*.lastbuildstate
+*.exe
+*.so
+*.so.*
+*.dylib
+*.dll
+*.lib
+*.a
+
+# Разрешаем библиотеки и DLL внутри third_party (FluidSynth)
+!third_party/fluidsynth/bin/*.dll
+!third_party/fluidsynth/lib/*.lib
+!third_party/fluidsynth/lib/*.a
+
+# Тяжёлые аудиоресурсы, банки звуков и внешние VST3-плагины
+*.sf2
+*.sf3
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.mbin
+plugins/
+
+# Системные файлы Windows и Linux
+Thumbs.db
+Desktop.ini
+.DS_Store
+*~
