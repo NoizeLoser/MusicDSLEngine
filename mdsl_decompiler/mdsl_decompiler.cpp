@@ -195,12 +195,15 @@ extern "C" {
             *out_code = cstr;
             return { MDSL_OK, "", -1 };
         }
-        catch (const std::exception&) {
-            return { MDSL_ERR_INVALID_FORMAT, "Failed to decompress or decode .mbin data", -1 };
+        catch (const std::exception& e) {
+            thread_local std::string err_msg;
+            err_msg = std::string("Failed to decompress or decode .mbin data: ") + e.what();
+            return { MDSL_ERR_INVALID_FORMAT, err_msg.c_str(), -1 };
         }
+
     }
 
-    MDSL_API MdslSongIR* mdsl_decompile_to_ir(const uint8_t* data, size_t size) {
+    MDSL_API MdslSongIR* mdsl_mbin_to_ir(const uint8_t* data, size_t size) {
         char* code = nullptr;
         MdslStatus st = mdsl_mbin_to_mdsl(data, size, &code);
         if (st.code != MDSL_OK) {

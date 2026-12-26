@@ -39,7 +39,7 @@ namespace {
             size_t best_len = 0;
             size_t best_dist = 0;
             size_t max_dist = std::min<size_t>(pos, 4095);
-            size_t max_len = std::min<size_t>(len - pos, 18);
+            size_t max_len = std::min<size_t>(len - pos, 10);
 
             if (max_len >= 3) {
                 for (size_t dist = 1; dist <= max_dist; ++dist) {
